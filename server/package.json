@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "demo": "node scripts/demo-attacker.js"
+    "demo": "node scripts/demo-attacker.js",
+    "seed": "node scripts/seed.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

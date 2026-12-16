@@ -5,6 +5,7 @@ import { LayoutProvider } from './lib/layout.jsx';
 import { App } from './App.jsx';
 import './styles.css';
 import './styles-v2.css';
+import './styles-v3.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

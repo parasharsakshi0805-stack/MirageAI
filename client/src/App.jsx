@@ -13,6 +13,12 @@ import { LiveV2 } from './v2/LiveV2.jsx';
 import { SessionDetailV2 } from './v2/SessionDetailV2.jsx';
 import { TechniquesV2 } from './v2/TechniquesV2.jsx';
 import { IndicatorsV2 } from './v2/IndicatorsV2.jsx';
+import { ShellV3 } from './v3/ShellV3.jsx';
+import { GateV3 } from './v3/GateV3.jsx';
+import { LiveV3 } from './v3/LiveV3.jsx';
+import { SessionDetailV3 } from './v3/SessionDetailV3.jsx';
+import { TechniquesV3 } from './v3/TechniquesV3.jsx';
+import { IndicatorsV3 } from './v3/IndicatorsV3.jsx';
 
 function ProtectedShellV1() {
   if (!getToken()) {
@@ -33,18 +39,47 @@ function ProtectedShellV2() {
   return <ShellV2 />;
 }
 
+function ProtectedShellV3() {
+  if (!getToken()) {
+    return <Navigate to="/" replace />;
+  }
+  return <ShellV3 />;
+}
+
 export function App() {
   const { layout } = useLayout();
-  const isV1 = layout === 'v1';
+
+  let gateEl = <GateV3 />;
+  let shellEl = <ProtectedShellV3 />;
+  let liveEl = <LiveV3 />;
+  let detailEl = <SessionDetailV3 />;
+  let techEl = <TechniquesV3 />;
+  let indEl = <IndicatorsV3 />;
+
+  if (layout === 'v1') {
+    gateEl = <Gate />;
+    shellEl = <ProtectedShellV1 />;
+    liveEl = <Live />;
+    detailEl = <SessionDetail />;
+    techEl = <Techniques />;
+    indEl = <Indicators />;
+  } else if (layout === 'v2') {
+    gateEl = <GateV2 />;
+    shellEl = <ProtectedShellV2 />;
+    liveEl = <LiveV2 />;
+    detailEl = <SessionDetailV2 />;
+    techEl = <TechniquesV2 />;
+    indEl = <IndicatorsV2 />;
+  }
 
   return (
     <Routes>
-      <Route path="/" element={isV1 ? <Gate /> : <GateV2 />} />
-      <Route element={isV1 ? <ProtectedShellV1 /> : <ProtectedShellV2 />}>
-        <Route path="/live" element={isV1 ? <Live /> : <LiveV2 />} />
-        <Route path="/sessions/:id" element={isV1 ? <SessionDetail /> : <SessionDetailV2 />} />
-        <Route path="/techniques" element={isV1 ? <Techniques /> : <TechniquesV2 />} />
-        <Route path="/indicators" element={isV1 ? <Indicators /> : <IndicatorsV2 />} />
+      <Route path="/" element={gateEl} />
+      <Route element={shellEl}>
+        <Route path="/live" element={liveEl} />
+        <Route path="/sessions/:id" element={detailEl} />
+        <Route path="/techniques" element={techEl} />
+        <Route path="/indicators" element={indEl} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
