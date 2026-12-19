@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import {
+  Broadcast,
+  Crosshair,
+  GridFour,
+  IconContext,
+  LockKey,
+  Pulse,
+  WifiSlash,
+} from '@phosphor-icons/react';
 import { clearToken, fetchStats, getToken } from '../lib/api.js';
 import { connectSocket } from '../lib/socket.js';
-import { Wordmark } from '../components/Wordmark.jsx';
 
 export function ShellV3() {
   const navigate = useNavigate();
@@ -51,54 +59,76 @@ export function ShellV3() {
   };
 
   return (
-    <div className="v3-shell">
-      <aside className="v3-rail">
-        <div>
-          <div className="v3-rail-top">
-            <Link to="/live" className="v3-brand" aria-label="Mirage live dashboard">
-              <Wordmark />
-            </Link>
-            <span className={`v3-stream-status${socketConnected ? ' is-live' : ''}`}>
-              <span className="v3-stream-sq" aria-hidden="true" />
-              <span>{socketConnected ? 'Stream live' : 'Connecting'}</span>
-            </span>
+    <IconContext.Provider value={{ weight: 'duotone', size: 16 }}>
+      <div className="v3-shell">
+        <aside className="v3-rail">
+          <div>
+            <div className="v3-rail-top">
+              <Link to="/live" className="v3-brand" aria-label="Mirage live dashboard">
+                <img
+                  src="/mirage-logo-light.svg"
+                  alt="Mirage"
+                  className="v3-brand-logo"
+                  width="150"
+                  height="51"
+                />
+              </Link>
+              <span className={`v3-stream-status${socketConnected ? ' is-live' : ''}`}>
+                {socketConnected ? (
+                  <Broadcast size={15} className="v3-icon" aria-hidden="true" />
+                ) : (
+                  <WifiSlash size={15} className="v3-icon" aria-hidden="true" />
+                )}
+                <span>{socketConnected ? 'Stream live' : 'Connecting'}</span>
+              </span>
+            </div>
+
+            <nav className="v3-nav" aria-label="Primary">
+              <NavLink
+                to="/live"
+                className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
+              >
+                <span className="v3-inline-label">
+                  <Pulse size={18} className="v3-icon" aria-hidden="true" />
+                  <span>Live</span>
+                </span>
+                {activeCount > 0 ? (
+                  <span className="v3-nav-count">{activeCount} active</span>
+                ) : null}
+              </NavLink>
+              <NavLink
+                to="/techniques"
+                className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
+              >
+                <span className="v3-inline-label">
+                  <GridFour size={18} className="v3-icon" aria-hidden="true" />
+                  <span>Techniques</span>
+                </span>
+              </NavLink>
+              <NavLink
+                to="/indicators"
+                className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
+              >
+                <span className="v3-inline-label">
+                  <Crosshair size={18} className="v3-icon" aria-hidden="true" />
+                  <span>Indicators</span>
+                </span>
+              </NavLink>
+            </nav>
           </div>
 
-          <nav className="v3-nav" aria-label="Primary">
-            <NavLink
-              to="/live"
-              className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
-            >
-              <span>Live</span>
-              {activeCount > 0 ? (
-                <span className="v3-nav-count">{activeCount} active</span>
-              ) : null}
-            </NavLink>
-            <NavLink
-              to="/techniques"
-              className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
-            >
-              <span>Techniques</span>
-            </NavLink>
-            <NavLink
-              to="/indicators"
-              className={({ isActive }) => `v3-nav-link${isActive ? ' is-active' : ''}`}
-            >
-              <span>Indicators</span>
-            </NavLink>
-          </nav>
-        </div>
+          <div className="v3-rail-footer">
+            <button type="button" className="v3-text-btn" onClick={handleLock}>
+              <LockKey size={16} className="v3-icon" aria-hidden="true" />
+              <span>Lock dashboard</span>
+            </button>
+          </div>
+        </aside>
 
-        <div className="v3-rail-footer">
-          <button type="button" className="v3-text-btn" onClick={handleLock}>
-            Lock dashboard
-          </button>
+        <div className="v3-main">
+          <Outlet context={{ socketTick, socketConnected }} />
         </div>
-      </aside>
-
-      <div className="v3-main">
-        <Outlet context={{ socketTick, socketConnected }} />
       </div>
-    </div>
+    </IconContext.Provider>
   );
 }

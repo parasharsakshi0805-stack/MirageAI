@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import {
+  Broadcast,
+  Check,
+  Copy,
+  FileCode,
+  FileCsv,
+  GlobeHemisphereWest,
+  Key,
+  LinkSimple,
+  X,
+} from '@phosphor-icons/react';
+import {
   clearToken,
   downloadIndicators,
   fetchIndicators,
@@ -107,8 +118,9 @@ export function IndicatorsV3() {
       <div className="v3-page-head">
         <h1 className="page-title">Indicators</h1>
         {copiedValue ? (
-          <span className="v3-copy-notice" role="status">
-            Copied {copiedValue}
+          <span className="v3-copy-notice v3-inline-label" role="status">
+            <Check size={14} className="v3-icon" aria-hidden="true" />
+            <span>Copied {copiedValue}</span>
           </span>
         ) : null}
       </div>
@@ -154,10 +166,11 @@ export function IndicatorsV3() {
             {searchQuery ? (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-secondary v3-btn-icon"
                 onClick={() => setSearchQuery('')}
               >
-                Clear
+                <X size={14} className="v3-icon" aria-hidden="true" />
+                <span>Clear</span>
               </button>
             ) : null}
           </div>
@@ -166,17 +179,19 @@ export function IndicatorsV3() {
         <div className="toolbar-actions">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary v3-btn-icon"
             onClick={() => handleExport('csv')}
           >
-            Export indicators as CSV
+            <FileCsv size={16} className="v3-icon" aria-hidden="true" />
+            <span>Export indicators as CSV</span>
           </button>
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-secondary v3-btn-icon"
             onClick={() => handleExport('json')}
           >
-            Export indicators as JSON
+            <FileCode size={16} className="v3-icon" aria-hidden="true" />
+            <span>Export indicators as JSON</span>
           </button>
         </div>
       </div>
@@ -215,15 +230,25 @@ export function IndicatorsV3() {
                       <td data-label="Value" className="mono break-cell">
                         <button
                           type="button"
-                          className="v3-copy-btn"
+                          className="v3-copy-btn v3-inline-label"
                           title="Copy indicator value"
                           onClick={() => handleCopy(ind.value)}
                         >
-                          {ind.value}
+                          <Copy size={14} className="v3-icon" aria-hidden="true" />
+                          <span>{ind.value}</span>
                         </button>
                       </td>
                       <td data-label="Type">
-                        <span className={`v3-ioc-badge is-${ind.type}`}>{ind.type}</span>
+                        <span className={`v3-ioc-badge v3-inline-label is-${ind.type}`}>
+                          {ind.type === 'ipv4' ? (
+                            <GlobeHemisphereWest size={13} className="v3-icon" aria-hidden="true" />
+                          ) : ind.type === 'url' ? (
+                            <LinkSimple size={13} className="v3-icon" aria-hidden="true" />
+                          ) : (
+                            <Broadcast size={13} className="v3-icon" aria-hidden="true" />
+                          )}
+                          <span>{ind.type}</span>
+                        </span>
                       </td>
                       <td data-label="Count" className="mono num-cell">
                         {ind.count}
@@ -242,8 +267,9 @@ export function IndicatorsV3() {
           </section>
 
           <section className="v3-creds-col" aria-label="Top attempted credentials">
-            <h2 className="section-heading" style={{ marginBottom: '16px' }}>
-              Top attempted credentials
+            <h2 className="section-heading v3-inline-label" style={{ marginBottom: '16px' }}>
+              <Key size={18} className="v3-icon" aria-hidden="true" />
+              <span>Top attempted credentials</span>
             </h2>
             {topCredentials.length === 0 ? (
               <p className="empty-state">

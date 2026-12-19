@@ -1,4 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  CaretDown,
+  CaretRight,
+  Key,
+  PlugsConnected,
+  ShieldCheck,
+  ShieldWarning,
+  Terminal,
+} from '@phosphor-icons/react';
 import { getSeverityInfo } from '../lib/format.js';
 
 export function Transcript({
@@ -6,6 +15,7 @@ export function Transcript({
   username = 'root',
   freshKeys,
   autoScroll = true,
+  showIcons = false,
   emptyMessage = 'No commands recorded in this session yet.',
 }) {
   const containerRef = useRef(null);
@@ -67,6 +77,14 @@ export function Transcript({
               >
                 <div className="transcript-row-head">
                   <div className="transcript-cmd">
+                    {showIcons ? (
+                      <Key
+                        weight="duotone"
+                        size={14}
+                        className="v3-inline-icon"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                     [auth] {ev.credentials?.username || 'unknown'}:
                     {ev.credentials?.password ?? ''} — {ev.output}
                   </div>
@@ -90,6 +108,14 @@ export function Transcript({
               >
                 <div className="transcript-row-head">
                   <div className="transcript-cmd transcript-output">
+                    {showIcons ? (
+                      <PlugsConnected
+                        weight="duotone"
+                        size={14}
+                        className="v3-inline-icon"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                     [disconnect] session ended
                   </div>
                 </div>
@@ -122,6 +148,14 @@ export function Transcript({
                 }
               >
                 <div className="transcript-cmd">
+                  {showIcons ? (
+                    <Terminal
+                      weight="duotone"
+                      size={14}
+                      className="v3-inline-icon"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                   <span className="transcript-prompt">{username || 'root'}@prod-db-02:~$ </span>
                   <span>{ev.command}</span>
                 </div>
@@ -130,11 +164,27 @@ export function Transcript({
                     <>
                       <span className="mono">{cls.techniqueId}</span>
                       <span>{cls.techniqueName}</span>
-                      <span className={`sev-${sev.tier}`}>{sev.word}</span>
+                      <span className={`sev-${sev.tier} v3-inline-label`}>
+                        {showIcons ? (
+                          sev.tier === 'low' ? (
+                            <ShieldCheck weight="duotone" size={13} aria-hidden="true" />
+                          ) : (
+                            <ShieldWarning weight="duotone" size={13} aria-hidden="true" />
+                          )
+                        ) : null}
+                        <span>{sev.word}</span>
+                      </span>
                     </>
                   ) : (
                     <span className="sev-low">Classifying</span>
                   )}
+                  {showIcons && hasDetails ? (
+                    isExpanded ? (
+                      <CaretDown weight="duotone" size={13} aria-hidden="true" />
+                    ) : (
+                      <CaretRight weight="duotone" size={13} aria-hidden="true" />
+                    )
+                  ) : null}
                 </div>
               </div>
 

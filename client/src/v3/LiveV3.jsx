@@ -1,6 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
 import {
+  ArrowsClockwise,
+  ArrowSquareOut,
+  Broadcast,
+  Clock,
+  Detective,
+  GlobeHemisphereWest,
+  Pulse,
+  ShieldCheck,
+  ShieldWarning,
+  Terminal,
+  TerminalWindow,
+  User,
+  X,
+} from '@phosphor-icons/react';
+import {
   clearToken,
   fetchSessionDetail,
   fetchSessions,
@@ -308,21 +323,33 @@ export function LiveV3() {
         <div className="v3-kpi-grid">
           <div className="v3-kpi-cell">
             <div className="v3-kpi-num">{stats.totalSessions}</div>
-            <div className="label-small">Sessions</div>
+            <div className="label-small v3-label-icon">
+              <TerminalWindow size={14} className="v3-icon" aria-hidden="true" />
+              <span>Sessions</span>
+            </div>
           </div>
           <div className="v3-kpi-cell">
             <div className={`v3-kpi-num${stats.activeSessions > 0 ? ' is-signal' : ''}`}>
               {stats.activeSessions}
             </div>
-            <div className="label-small">Active now</div>
+            <div className="label-small v3-label-icon">
+              <Broadcast size={14} className="v3-icon" aria-hidden="true" />
+              <span>Active now</span>
+            </div>
           </div>
           <div className="v3-kpi-cell">
             <div className="v3-kpi-num">{stats.totalCommands}</div>
-            <div className="label-small">Commands</div>
+            <div className="label-small v3-label-icon">
+              <Terminal size={14} className="v3-icon" aria-hidden="true" />
+              <span>Commands</span>
+            </div>
           </div>
           <div className="v3-kpi-cell">
             <div className="v3-kpi-num">{stats.distinctSourceIps}</div>
-            <div className="label-small">Source IPs</div>
+            <div className="label-small v3-label-icon">
+              <GlobeHemisphereWest size={14} className="v3-icon" aria-hidden="true" />
+              <span>Source IPs</span>
+            </div>
           </div>
         </div>
 
@@ -375,10 +402,11 @@ export function LiveV3() {
           {selectedTactic ? (
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary v3-btn-icon"
               onClick={() => setSelectedTactic('')}
             >
-              Clear tactic: {selectedTactic}
+              <X size={14} className="v3-icon" aria-hidden="true" />
+              <span>Clear tactic: {selectedTactic}</span>
             </button>
           ) : null}
         </div>
@@ -395,10 +423,11 @@ export function LiveV3() {
           {searchQuery ? (
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary v3-btn-icon"
               onClick={() => setSearchQuery('')}
             >
-              Clear
+              <X size={14} className="v3-icon" aria-hidden="true" />
+              <span>Clear</span>
             </button>
           ) : null}
         </div>
@@ -439,13 +468,28 @@ export function LiveV3() {
                     >
                       <div className="v3-ledger-top">
                         <div className="v3-ledger-main">
-                          <span className={isActive ? 'status-live' : 'status-ended'}>
-                            {isActive ? 'Active' : 'Ended'}
+                          <span className={`v3-inline-label ${isActive ? 'status-live' : 'status-ended'}`}>
+                            {isActive ? (
+                              <Pulse size={13} className="v3-icon" aria-hidden="true" />
+                            ) : (
+                              <Clock size={13} className="v3-icon" aria-hidden="true" />
+                            )}
+                            <span>{isActive ? 'Active' : 'Ended'}</span>
                           </span>
                           <span className="mono">{session.srcIp}</span>
-                          <span className="mono">({session.username || 'unauthenticated'})</span>
+                          <span className="mono v3-inline-label">
+                            <User size={12} className="v3-icon" aria-hidden="true" />
+                            <span>{session.username || 'unauthenticated'}</span>
+                          </span>
                         </div>
-                        <span className={`v3-sev-pill is-${sev.tier}`}>{sev.word}</span>
+                        <span className={`v3-sev-pill v3-inline-label is-${sev.tier}`}>
+                          {sev.tier === 'low' ? (
+                            <ShieldCheck size={12} className="v3-icon" aria-hidden="true" />
+                          ) : (
+                            <ShieldWarning size={12} className="v3-icon" aria-hidden="true" />
+                          )}
+                          <span>{sev.word}</span>
+                        </span>
                       </div>
 
                       <div className="v3-ledger-meta">
@@ -484,22 +528,27 @@ export function LiveV3() {
                   </div>
                   <Link
                     to={`/sessions/${encodeURIComponent(selectedSession.sessionId)}`}
-                    className="text-link"
+                    className="text-link v3-inline-label"
                   >
-                    Open session detail
+                    <span>Open session detail</span>
+                    <ArrowSquareOut size={15} className="v3-icon" aria-hidden="true" />
                   </Link>
                 </div>
 
                 {selectedSession.profile ? (
                   <div className="v3-profile-strip">
-                    <span>
-                      <strong>{selectedSession.profile.level}</strong> — {selectedSession.profile.intent}
+                    <span className="v3-inline-label">
+                      <Detective size={16} className="v3-icon" aria-hidden="true" />
+                      <span>
+                        <strong>{selectedSession.profile.level}</strong> — {selectedSession.profile.intent}
+                      </span>
                     </span>
                     <Link
                       to={`/sessions/${encodeURIComponent(selectedSession.sessionId)}`}
-                      className="text-link"
+                      className="text-link v3-inline-label"
                     >
-                      Read profile
+                      <span>Read profile</span>
+                      <ArrowSquareOut size={14} className="v3-icon" aria-hidden="true" />
                     </Link>
                   </div>
                 ) : null}
@@ -528,7 +577,8 @@ export function LiveV3() {
                     className="v3-text-btn"
                     onClick={() => setAutoScroll((prev) => !prev)}
                   >
-                    Auto-scroll: {autoScroll ? 'On' : 'Off'}
+                    <ArrowsClockwise size={14} className="v3-icon" aria-hidden="true" />
+                    <span>Auto-scroll: {autoScroll ? 'On' : 'Off'}</span>
                   </button>
                 </div>
 
@@ -557,6 +607,7 @@ export function LiveV3() {
                     username={selectedSession.username || 'root'}
                     freshKeys={freshKeys}
                     autoScroll={autoScroll}
+                    showIcons
                     emptyMessage="No events match the active transcript filter."
                   />
                 )}

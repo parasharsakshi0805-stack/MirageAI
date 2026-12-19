@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
+import { ArrowSquareOut, GridFour, X } from '@phosphor-icons/react';
 import { clearToken, fetchStats, UnauthorizedError } from '../lib/api.js';
 import { getTacticMeta, normalizeTacticName, TACTIC_ORDER } from '../lib/tactics.js';
 import { LoadingLine } from '../components/Wordmark.jsx';
@@ -168,9 +169,10 @@ export function TechniquesV3() {
                   <div>
                     <Link
                       to={`/live?search=${encodeURIComponent(selectedTech.techniqueId)}`}
-                      className="btn btn-secondary"
+                      className="btn btn-secondary v3-btn-icon"
                     >
-                      View sessions using {selectedTech.techniqueId}
+                      <span>View sessions using {selectedTech.techniqueId}</span>
+                      <ArrowSquareOut size={15} className="v3-icon" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -183,7 +185,10 @@ export function TechniquesV3() {
           </section>
 
           <div className="v3-controls-bar">
-            <span className="label-small">Observed technique matrix</span>
+            <span className="label-small v3-label-icon">
+              <GridFour size={15} className="v3-icon" aria-hidden="true" />
+              <span>Observed technique matrix</span>
+            </span>
             <div className="v3-search-wrap">
               <input
                 type="search"
@@ -196,10 +201,11 @@ export function TechniquesV3() {
               {searchQuery ? (
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-secondary v3-btn-icon"
                   onClick={() => setSearchQuery('')}
                 >
-                  Clear
+                  <X size={14} className="v3-icon" aria-hidden="true" />
+                  <span>Clear</span>
                 </button>
               ) : null}
             </div>

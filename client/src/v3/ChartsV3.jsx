@@ -1,4 +1,12 @@
 import { useState } from 'react';
+import {
+  ChartBar,
+  ChartDonut,
+  ChartLineUp,
+  GlobeHemisphereWest,
+  Pulse,
+  Target,
+} from '@phosphor-icons/react';
 import { getSeverityColor, getTacticMeta } from '../lib/tactics.js';
 
 export function CadenceAreaChart({ buckets }) {
@@ -48,7 +56,10 @@ export function CadenceAreaChart({ buckets }) {
   return (
     <div className="v3-chart-block">
       <div className="v3-chart-head">
-        <span className="label-small">24h attack cadence</span>
+        <span className="label-small v3-label-icon">
+          <ChartLineUp weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+          <span>24h attack cadence</span>
+        </span>
         <span className="v3-chart-readout">{readout}</span>
       </div>
       <svg
@@ -158,7 +169,10 @@ export function TacticProportionChart({ techniqueFrequency, selectedTactic, onSe
   return (
     <div className="v3-chart-block">
       <div className="v3-chart-head">
-        <span className="label-small">Tactic breakdown</span>
+        <span className="label-small v3-label-icon">
+          <ChartBar weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+          <span>Tactic breakdown</span>
+        </span>
         <span className="v3-chart-readout">
           {selectedTactic ? `Filter: ${selectedTactic}` : `${total} classified events`}
         </span>
@@ -278,7 +292,10 @@ export function SessionTimelineChart({ events, activeStepCount, onSelectStep }) 
   return (
     <div className="v3-timeline-wrap">
       <div className="v3-chart-head">
-        <span className="label-small">Session progression (severity 1–5 by event)</span>
+        <span className="label-small v3-label-icon">
+          <Pulse weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+          <span>Session progression (severity 1–5 by event)</span>
+        </span>
         <span className="v3-chart-readout">
           {inspected
             ? `#${inspected.seq}: ${inspected.ev.command || inspected.ev.type} (sev ${inspected.sev})`
@@ -368,7 +385,10 @@ export function DominantTechniquesChart({ techniques, selectedTechId, onSelectTe
   return (
     <div className="v3-chart-block">
       <div className="v3-chart-head">
-        <span className="label-small">Dominant techniques (top {top.length})</span>
+        <span className="label-small v3-label-icon">
+          <Target weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+          <span>Dominant techniques (top {top.length})</span>
+        </span>
         <span className="v3-chart-readout">Lollipop hit count</span>
       </div>
 
@@ -472,7 +492,10 @@ export function OriginAndIocCharts({ sessions, indicators, activeType, onSelectT
     <div className="v3-ind-analytics">
       <div className="v3-chart-block">
         <div className="v3-chart-head">
-          <span className="label-small">Source origins (sessions)</span>
+          <span className="label-small v3-label-icon">
+            <GlobeHemisphereWest weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+            <span>Source origins (sessions)</span>
+          </span>
           <span className="v3-chart-readout">{ipMap.size} distinct IPs</span>
         </div>
 
@@ -508,7 +531,10 @@ export function OriginAndIocCharts({ sessions, indicators, activeType, onSelectT
 
       <div className="v3-chart-block">
         <div className="v3-chart-head">
-          <span className="label-small">Indicator composition</span>
+          <span className="label-small v3-label-icon">
+            <ChartDonut weight="duotone" size={15} className="v3-icon" aria-hidden="true" />
+            <span>Indicator composition</span>
+          </span>
           <span className="v3-chart-readout">{totalInd} unique</span>
         </div>
 

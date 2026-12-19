@@ -1,5 +1,35 @@
 /* Layout v3 styles — scoped under [data-layout="v3"] so v1 and v2 stay untouched */
 
+:root[data-layout="v3"] .v3-icon {
+  flex-shrink: 0;
+}
+
+:root[data-layout="v3"] .v3-inline-icon {
+  vertical-align: -2px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+:root[data-layout="v3"] .v3-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-layout="v3"] .v3-label-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-layout="v3"] .v3-btn-icon {
+  gap: var(--space-2);
+}
+
+:root[data-layout="v3"] .v3-text-btn {
+  gap: 6px;
+}
+
 :root[data-layout="v3"] {
   --paper: #FFFBF0;
   --paper-2: #F3EEFF;
@@ -62,6 +92,24 @@
   align-items: center;
   min-height: 44px;
   text-decoration: none;
+}
+
+:root[data-layout="v3"] .v3-brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+}
+
+:root[data-layout="v3"] .v3-gate-logo-wrap {
+  margin-bottom: var(--space-4);
+}
+
+:root[data-layout="v3"] .v3-gate-logo {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 100%;
 }
 
 :root[data-layout="v3"] .v3-stream-status {
@@ -652,6 +700,10 @@
   border-bottom: 1px solid var(--rule);
   min-width: 0;
   overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 :root[data-layout="v3"] .v3-timeline-wrap {

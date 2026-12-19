@@ -1,6 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import {
+  ArrowLeft,
+  ArrowsClockwise,
+  Crosshair,
+  Detective,
+  Fingerprint,
+  GridFour,
+  Key,
+  Pause,
+  Play,
+  Pulse,
+  ShieldCheck,
+  ShieldWarning,
+  SkipBack,
+  SkipForward,
+  Stop,
+  Terminal,
+  User,
+} from '@phosphor-icons/react';
+import {
   clearToken,
   fetchSessionDetail,
   regenerateProfile,
@@ -246,8 +265,9 @@ export function SessionDetailV3() {
   if (loading) {
     return (
       <main>
-        <Link to="/live" className="back-link">
-          Back to sessions
+        <Link to="/live" className="back-link v3-inline-label">
+          <ArrowLeft size={16} className="v3-icon" aria-hidden="true" />
+          <span>Back to sessions</span>
         </Link>
         <LoadingLine label="Loading session" />
       </main>
@@ -257,8 +277,9 @@ export function SessionDetailV3() {
   if (!session) {
     return (
       <main>
-        <Link to="/live" className="back-link">
-          Back to sessions
+        <Link to="/live" className="back-link v3-inline-label">
+          <ArrowLeft size={16} className="v3-icon" aria-hidden="true" />
+          <span>Back to sessions</span>
         </Link>
         <h1 className="page-title">Session not found</h1>
         {error ? (
@@ -276,8 +297,9 @@ export function SessionDetailV3() {
 
   return (
     <main>
-      <Link to="/live" className="back-link">
-        Back to sessions
+      <Link to="/live" className="back-link v3-inline-label">
+        <ArrowLeft size={16} className="v3-icon" aria-hidden="true" />
+        <span>Back to sessions</span>
       </Link>
 
       <h1 className="page-title">
@@ -286,29 +308,51 @@ export function SessionDetailV3() {
 
       <section className="v3-meta-strip" aria-label="Session metadata">
         <div className="v3-meta-cell">
-          <span className="label-small">Status</span>
+          <span className="label-small v3-label-icon">
+            <Pulse size={13} className="v3-icon" aria-hidden="true" />
+            <span>Status</span>
+          </span>
           <span className={session.status === 'active' ? 'status-live' : 'status-ended'}>
             {session.status === 'active' ? 'Active' : 'Ended'}
           </span>
         </div>
         <div className="v3-meta-cell">
-          <span className="label-small">User</span>
+          <span className="label-small v3-label-icon">
+            <User size={13} className="v3-icon" aria-hidden="true" />
+            <span>User</span>
+          </span>
           <span className="mono">{session.username || '—'}</span>
         </div>
         <div className="v3-meta-cell">
-          <span className="label-small">Commands</span>
+          <span className="label-small v3-label-icon">
+            <Terminal size={13} className="v3-icon" aria-hidden="true" />
+            <span>Commands</span>
+          </span>
           <span className="mono">{session.commandCount ?? 0}</span>
         </div>
         <div className="v3-meta-cell">
-          <span className="label-small">Highest severity</span>
+          <span className="label-small v3-label-icon">
+            {sev.tier === 'low' ? (
+              <ShieldCheck size={13} className="v3-icon" aria-hidden="true" />
+            ) : (
+              <ShieldWarning size={13} className="v3-icon" aria-hidden="true" />
+            )}
+            <span>Highest severity</span>
+          </span>
           <span className={`v3-sev-pill is-${sev.tier}`}>{sev.word}</span>
         </div>
         <div className="v3-meta-cell">
-          <span className="label-small">Techniques</span>
+          <span className="label-small v3-label-icon">
+            <GridFour size={13} className="v3-icon" aria-hidden="true" />
+            <span>Techniques</span>
+          </span>
           <span className="mono">{(session.techniques || []).length}</span>
         </div>
         <div className="v3-meta-cell">
-          <span className="label-small">Client</span>
+          <span className="label-small v3-label-icon">
+            <Fingerprint size={13} className="v3-icon" aria-hidden="true" />
+            <span>Client</span>
+          </span>
           <span className="mono">{session.clientVersion || '—'}</span>
         </div>
       </section>
@@ -329,14 +373,18 @@ export function SessionDetailV3() {
         <aside className="v3-dossier-col" aria-label="Attacker dossier">
           <div className={`v3-dossier-card${sev.tier === 'high' ? ' is-high' : ''}`}>
             <div className="section-bar">
-              <h2 className="section-heading">Attacker profile</h2>
+              <h2 className="section-heading v3-inline-label">
+                <Detective size={18} className="v3-icon" aria-hidden="true" />
+                <span>Attacker profile</span>
+              </h2>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-secondary v3-btn-icon"
                 onClick={handleRegenerateProfile}
                 disabled={regenLoading}
               >
-                {regenLoading ? 'Regenerating' : 'Regenerate profile'}
+                <ArrowsClockwise size={15} className="v3-icon" aria-hidden="true" />
+                <span>{regenLoading ? 'Regenerating' : 'Regenerate profile'}</span>
               </button>
             </div>
 
@@ -371,7 +419,10 @@ export function SessionDetailV3() {
           </div>
 
           <div className="v3-dossier-sub">
-            <span className="label-small">Observed indicators ({sessionIocs.length})</span>
+            <span className="label-small v3-label-icon">
+              <Crosshair size={14} className="v3-icon" aria-hidden="true" />
+              <span>Observed indicators ({sessionIocs.length})</span>
+            </span>
             {sessionIocs.length === 0 ? (
               <p className="empty-state">No external indicators in this session.</p>
             ) : (
@@ -389,7 +440,10 @@ export function SessionDetailV3() {
           </div>
 
           <div className="v3-dossier-sub">
-            <span className="label-small">Credentials tried ({authAttempts.length})</span>
+            <span className="label-small v3-label-icon">
+              <Key size={14} className="v3-icon" aria-hidden="true" />
+              <span>Credentials tried ({authAttempts.length})</span>
+            </span>
             {authAttempts.length === 0 ? (
               <p className="empty-state">No password attempts recorded.</p>
             ) : (
@@ -427,25 +481,30 @@ export function SessionDetailV3() {
             </div>
 
             {replayPlaying ? (
-              <button type="button" className="btn btn-secondary" onClick={pauseReplay}>
-                Pause replay
+              <button type="button" className="btn btn-secondary v3-btn-icon" onClick={pauseReplay}>
+                <Pause size={15} className="v3-icon" aria-hidden="true" />
+                <span>Pause replay</span>
               </button>
             ) : (
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary v3-btn-icon"
                 onClick={startReplay}
                 disabled={events.length === 0}
               >
-                {replayMode && replayCount > 0 && replayCount < events.length
-                  ? 'Resume replay'
-                  : 'Replay session'}
+                <Play size={15} className="v3-icon" aria-hidden="true" />
+                <span>
+                  {replayMode && replayCount > 0 && replayCount < events.length
+                    ? 'Resume replay'
+                    : 'Replay session'}
+                </span>
               </button>
             )}
 
             {replayMode ? (
-              <button type="button" className="btn btn-secondary" onClick={stopReplay}>
-                Show all
+              <button type="button" className="btn btn-secondary v3-btn-icon" onClick={stopReplay}>
+                <Stop size={15} className="v3-icon" aria-hidden="true" />
+                <span>Show all</span>
               </button>
             ) : null}
           </div>
@@ -458,7 +517,8 @@ export function SessionDetailV3() {
                 disabled={(replayMode ? replayCount : events.length) <= 1}
                 onClick={() => scrubTo((replayMode ? replayCount : events.length) - 1)}
               >
-                Prev step
+                <SkipBack size={14} className="v3-icon" aria-hidden="true" />
+                <span>Prev step</span>
               </button>
               <input
                 type="range"
@@ -475,7 +535,8 @@ export function SessionDetailV3() {
                 disabled={!replayMode || replayCount >= events.length}
                 onClick={() => scrubTo(replayCount + 1)}
               >
-                Next step
+                <span>Next step</span>
+                <SkipForward size={14} className="v3-icon" aria-hidden="true" />
               </button>
             </div>
           ) : null}
@@ -484,6 +545,7 @@ export function SessionDetailV3() {
             events={displayedEvents}
             username={session.username || 'root'}
             freshKeys={freshKeys}
+            showIcons
           />
         </section>
       </div>
